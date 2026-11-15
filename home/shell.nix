@@ -85,4 +85,9 @@
   programs.zoxide.enable = true;
   programs.ripgrep.enable = true;
   programs.fd.enable = true;
+
+  programs.yazi = {
+    enable = true;
+    enableFishIntegration = true; # `y` wraps yazi, cd's the shell on quit
+  };
 }

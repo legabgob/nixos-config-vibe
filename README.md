@@ -25,16 +25,17 @@ modules/nixos/               system level
   kernel/cachyos.nix         xddxdd/nix-cachyos-kernel overlay
   kernel/tweaks.nix          cachyos-settings: sysctls, zram, ananicy, scx, ntsync
   desktop/                   niri, Noctalia services, optional Plasma, greetd/tuigreet, fonts
-  gaming/                    Steam + Proton-CachyOS, launchers, Wine, gamescope
+  gaming/                    Steam + Proton-CachyOS, launchers (incl. Prism Launcher), Wine, gamescope
   dev.nix                    nix-ld
 home/                        Home Manager (user level)
-  shell.nix                  bash -> fish handoff, fastfetch hook, starship, git, gh, CLI tools
+  shell.nix                  bash -> fish handoff, fastfetch hook, starship, git, gh, CLI tools, yazi
   btrfs.nix                  Steam/Games as nested subvolumes (kept out of snapshots)
   desktop/niri/config.kdl    niri config (validated at build time)
   desktop/noctalia.nix       Noctalia settings + systemd user service
-  desktop/apps.nix           Zen browser, nautilus, GTK theme
+  desktop/apps.nix           Zen browser, nautilus, Discord, GTK theme
   desktop/kitty.nix          kitty (Noctalia colours) + fastfetch
   editor/zed.nix             Zed, LSPs from nixpkgs
+  editor/neovim.nix          Neovim via nixvim, LazyVim-style plugin set and keymaps
   dev/{python,rust,r}.nix    toolchains
 ```
 
@@ -67,6 +68,7 @@ generation on the ESP; 1 GiB fits the 10 generations it is capped at.
 | umu-launcher | `umu-launcher` |
 | vulkan-tools | `vulkan-tools`, `mesa-demos` |
 | lutris, heroic, faugus-launcher | same names |
+| (extra) Prism Launcher | `prismlauncher` |
 | mangohud, goverlay | same names |
 | gamescope | `programs.gamescope` |
 | cachyos-settings, ananicy rules | `modules/nixos/kernel/tweaks.nix` |

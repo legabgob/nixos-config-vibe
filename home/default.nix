@@ -6,6 +6,7 @@
     ./btrfs.nix
     ./desktop
     ./editor/zed.nix
+    ./editor/neovim.nix
     ./dev
   ];
 

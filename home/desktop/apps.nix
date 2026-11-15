@@ -27,6 +27,7 @@
     mpv
     file-roller
     pavucontrol
+    discord
   ];
 
   # Dark GTK/Qt apps to match Noctalia's dark theme.

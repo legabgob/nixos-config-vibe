@@ -5,6 +5,7 @@
     lutris
     heroic
     faugus-launcher
+    prismlauncher
 
     # Overlay and its GUI (cachyos-gaming-applications)
     mangohud

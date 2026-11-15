@@ -50,6 +50,12 @@
       url = "github:Zariel/proton-cachy.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Neovim configured declaratively in Nix, used to build a LazyVim-style setup.
+    nixvim = {
+      url = "github:nix-community/nixvim";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
