@@ -8,6 +8,9 @@
 
   programs.nixvim = {
     enable = true;
+    # Build plugins with the system's nixpkgs (the flake input nixvim follows)
+    # instead of a second nixpkgs instance of its own.
+    nixpkgs.useGlobalPackages = true;
     viAlias = true;
     vimAlias = true;
 
@@ -88,7 +91,12 @@
           nixd.enable = true;
           basedpyright.enable = true;
           ruff.enable = true;
-          rust_analyzer.enable = true;
+          rust_analyzer = {
+            enable = true;
+            # cargo and rustc are already on PATH from home/dev/rust.nix.
+            installCargo = false;
+            installRustc = false;
+          };
           lua_ls.enable = true;
         };
         keymaps = {
