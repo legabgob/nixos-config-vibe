@@ -3,7 +3,7 @@
     ./niri.nix
     ./noctalia.nix
     ./plasma.nix
-    ./greetd.nix
+    ./greeter.nix
     ./fonts.nix
   ];
 }

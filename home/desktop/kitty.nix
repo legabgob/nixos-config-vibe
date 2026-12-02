@@ -11,6 +11,10 @@
       confirm_os_window_close = 0;
       enable_audio_bell = false;
       update_check_interval = 0;
+      # 1.0 is opaque. niri blurs what shows through (window rule in
+      # niri/config.kdl). Ctrl+Shift+A then M / L changes it live.
+      background_opacity = "0.85";
+      dynamic_background_opacity = true;
     };
 
     # Marker for the fastfetch hook in home/shell.nix. Only shells started

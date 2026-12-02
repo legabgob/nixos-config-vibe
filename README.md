@@ -18,23 +18,24 @@ hosts/desktop/               i7-14700K + RTX 4070 SUPER
   vm.nix                     QEMU test VM overrides (build-vm only)
   disko.nix                  alternative declarative layout (not imported)
 modules/nixos/               system level
-  core/boot.nix              Limine
+  core/boot.nix              Limine, themed with the Noctalia wallpaper and colours
   core/plymouth.nix          boot splash (plymouth-nixos-chase), quiet boot
   core/btrfs.nix             monthly scrub, snapper on /home
   core/                      nix + caches, locale, network, audio, users
   hardware/nvidia.nix        driver, VA-API, niri VRAM fix, nova_core blacklist
   kernel/cachyos.nix         xddxdd/nix-cachyos-kernel overlay
   kernel/tweaks.nix          cachyos-settings: sysctls, zram, ananicy, scx, ntsync
-  desktop/                   niri, Noctalia services, optional Plasma, greetd/tuigreet, fonts
+  desktop/                   niri, Noctalia services, optional Plasma, Noctalia Greeter, fonts
   gaming/                    Steam + Proton-CachyOS, launchers (incl. Prism Launcher), Wine, gamescope
   dev.nix                    nix-ld
 home/                        Home Manager (user level)
-  shell.nix                  bash -> fish handoff, fastfetch hook, starship, git, gh, CLI tools, yazi
+  shell.nix                  bash -> fish handoff, fastfetch hook, git, gh, CLI tools, yazi
+  prompt.nix                 starship prompt
   btrfs.nix                  Steam/Games as nested subvolumes (kept out of snapshots)
   desktop/niri/config.kdl    niri config (validated at build time)
   desktop/noctalia.nix       Noctalia settings + systemd user service
   desktop/apps.nix           Zen browser, nautilus, Discord, GTK theme
-  desktop/kitty.nix          kitty (Noctalia colours) + fastfetch
+  desktop/kitty.nix          kitty (Noctalia colours, see-through) + fastfetch
   editor/zed.nix             Zed, LSPs from nixpkgs
   editor/neovim.nix          Neovim via nixvim, LazyVim-style plugin set and keymaps
   dev/{python,rust,r}.nix    toolchains
@@ -142,7 +143,7 @@ Why this exact form, for this first build only:
   binary caches before `nix.settings` has installed them.
 
 Expect a long first build (large download, and the NVIDIA module is compiled
-for the CachyOS kernel). You land in Limine, then tuigreet, then niri.
+for the CachyOS kernel). You land in Limine, then the Noctalia greeter, then niri.
 
 From then on, rebuild with `nh os switch` (alias `rebuild`) as your user: nh
 evaluates and builds as you (no ownership problem; the caches are configured
@@ -249,6 +250,24 @@ level Raptor Lake supports (it has AVX2 but no AVX-512). If an out-of-tree modul
 ever fails to build against the LTO kernel, switch to the GCC build
 `linuxPackages-cachyos-latest-x86_64-v3` in `hosts/desktop/default.nix`.
 
+## Login screen
+
+`modules/nixos/desktop/greeter.nix` runs Noctalia Greeter on greetd. It shows
+the login on both monitors, the portrait one upright, and opens on your
+password with niri preselected. To give it your wallpaper and colours, open
+Noctalia's Settings > Security > Noctalia Greeter and press Sync Now, or turn
+on Auto-Sync; no password prompt, since your user is allowed to sync. If it
+ever fails to start, Ctrl+Alt+F2 gives a text login, and
+`useNoctaliaGreeter = false` in that file brings back tuigreet.
+
+## Which monitor shows the boot
+
+The firmware, Limine, the start of the Plymouth splash and text consoles all
+use the one screen the graphics card's firmware picks, before any driver
+knows about the layout. To get them on the OLED, plug the OLED into the port
+the LCD uses now and the other way round, then swap the two names in
+`vars.monitors` (`niri msg outputs` shows the new ones) and rebuild.
+
 ## Boot splash
 
 `modules/nixos/core/plymouth.nix` shows
@@ -273,7 +292,15 @@ gets you a plain bash.
 kitty is the terminal. Every new kitty window runs fastfetch once; shells
 started inside it (`nix develop`, a nested fish) and other terminals, such as
 Zed's, do not. kitty's colours come from the Noctalia palette and update live
-when the theme changes.
+when the theme changes. Its background is 85% opaque with the wallpaper
+blurred behind it (a niri window rule); Ctrl+Shift+A then M or L changes the
+opacity for the current window.
+
+The prompt is starship (`home/prompt.nix`), the same in fish and bash: the
+directory, git branch and status, a Nix shell marker, Python and Rust versions
+inside projects, and how long the last command took, with the input line
+below. It uses the terminal's ANSI colours, so it follows the Noctalia theme.
+`starship explain` describes each part of the current prompt.
 
 Zen is the browser (from `github:0xc000022070/zen-browser-flake`, binary
 `zen-beta`) and is set as the default for web links and HTML files. Telemetry,
@@ -307,8 +334,8 @@ November 2026), so both screens run in SDR under niri.
 
 `modules/nixos/desktop/plasma.nix` adds KDE Plasma 6 as a second login session.
 It is off. To turn it on, set `my.desktop.plasma.enable = true;` in
-`hosts/desktop/default.nix` and rebuild. At the login screen, F3 lists the
-sessions; tuigreet remembers the last one, so use F3 again to return to niri.
+`hosts/desktop/default.nix` and rebuild. Pick Plasma from the session list on
+the login screen; niri stays the default.
 Setting it back to `false` and rebuilding removes Plasma again.
 
 Inside Plasma:

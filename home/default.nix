@@ -3,6 +3,7 @@
 {
   imports = [
     ./shell.nix
+    ./prompt.nix
     ./btrfs.nix
     ./desktop
     ./editor/zed.nix
