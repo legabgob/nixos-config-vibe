@@ -56,6 +56,13 @@
       url = "github:nix-community/nixvim";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Plymouth boot splash (plymouth-nixos-chase). Only its package definition
+    # is used, built with our nixpkgs, so the input brings no inputs of its own.
+    nix-packages = {
+      url = "github:DanielTallon/nix-packages";
+      flake = false;
+    };
   };
 
   outputs =

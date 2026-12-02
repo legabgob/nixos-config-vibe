@@ -1,6 +1,7 @@
 {
   imports = [
     ./boot.nix
+    ./plymouth.nix
     ./btrfs.nix
     ./nix.nix
     ./locale.nix

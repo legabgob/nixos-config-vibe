@@ -19,6 +19,7 @@ hosts/desktop/               i7-14700K + RTX 4070 SUPER
   disko.nix                  alternative declarative layout (not imported)
 modules/nixos/               system level
   core/boot.nix              Limine
+  core/plymouth.nix          boot splash (plymouth-nixos-chase), quiet boot
   core/btrfs.nix             monthly scrub, snapper on /home
   core/                      nix + caches, locale, network, audio, users
   hardware/nvidia.nix        driver, VA-API, niri VRAM fix, nova_core blacklist
@@ -247,6 +248,20 @@ CachyOS's default kernel (EEVDF, Clang ThinLTO) built for x86-64-v3, the highest
 level Raptor Lake supports (it has AVX2 but no AVX-512). If an out-of-tree module
 ever fails to build against the LTO kernel, switch to the GCC build
 `linuxPackages-cachyos-latest-x86_64-v3` in `hosts/desktop/default.nix`.
+
+## Boot splash
+
+`modules/nixos/core/plymouth.nix` shows
+[plymouth-nixos-chase](https://github.com/DanielTallon/nix-packages#plymouth-nixos-chase)
+between Limine and the login screen: the NixOS logo with a light running
+around the snowflake. The logo is drawn 530 pixels tall to suit 1440p. For the
+version with glitch bursts, uncomment `glitch = 2;` there and set the theme to
+`nixos-chase-glitch`. Plymouth knows nothing about niri's rotation, so the
+portrait screen shows the splash sideways.
+
+The splash comes with a quiet boot (`quiet`, low kernel and udev log levels).
+Esc during the splash switches to the boot messages; `journalctl -b` has them
+all afterwards.
 
 ## Shell, terminal, browser
 
