@@ -70,7 +70,7 @@ output "@sideOutput@" {
     // Bottom bezel on the left = panel turned 90 degrees clockwise, which a
     // 90-degree counter-clockwise rotation compensates for. If the picture
     // comes out upside down, use "270".
-    transform "90"
+    transform "270"
     position x=0 y=0
 
     hot-corners {

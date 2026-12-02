@@ -2,7 +2,7 @@
 {
   username = "gabriel";
   fullName = "Gabriel Chiche";
-  email = "gabriel.chiche@unil.ch";
+  email = "gabriel.chiche01@proton.me";
 
   timeZone = "Europe/Zurich";
   defaultLocale = "en_US.UTF-8";
@@ -21,8 +21,8 @@
   # "Make Model Serial" string niri prints also works and survives swapping
   # ports. Until then niri places both screens on its own, often at 60 Hz.
   monitors = {
-    main = "CHANGE-ME-OLED"; # 1440p OLED, landscape, on the right
-    side = "CHANGE-ME-LCD"; # 1440p LCD, portrait, on the left
+    main = "DP-1"; # 1440p OLED, landscape, on the right
+    side = "DP-2"; # 1440p LCD, portrait, on the left
   };
 
   # The release you first installed with. Never bump it afterwards.

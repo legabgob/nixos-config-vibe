@@ -117,6 +117,22 @@
         "type": "github"
       }
     },
+    "nix-packages": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796113192,
+        "narHash": "sha256-EpxtFH0SQejjl+0B/kvbINzRsYwgsXO1VwDkl4eSv3k=",
+        "owner": "DanielTallon",
+        "repo": "nix-packages",
+        "rev": "290d6855e6bf11aa06e58e7104ebe451ca9f39ee",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DanielTallon",
+        "repo": "nix-packages",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1794580336,
@@ -242,6 +258,7 @@
         "disko": "disko",
         "home-manager": "home-manager",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
+        "nix-packages": "nix-packages",
         "nixpkgs": "nixpkgs_2",
         "nixvim": "nixvim",
         "noctalia": "noctalia",
