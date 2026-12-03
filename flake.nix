@@ -63,6 +63,10 @@
       url = "github:DanielTallon/nix-packages";
       flake = false;
     };
+
+    # Declarative Flatpak apps (Cider). `latest` follows its newest release
+    # tag; the module has no inputs of its own.
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
   };
 
   outputs =

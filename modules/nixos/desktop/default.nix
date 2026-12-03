@@ -4,6 +4,7 @@
     ./noctalia.nix
     ./plasma.nix
     ./greeter.nix
+    ./flatpak.nix
     ./fonts.nix
   ];
 }

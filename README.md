@@ -25,7 +25,7 @@ modules/nixos/               system level
   hardware/nvidia.nix        driver, VA-API, niri VRAM fix, nova_core blacklist
   kernel/cachyos.nix         xddxdd/nix-cachyos-kernel overlay
   kernel/tweaks.nix          cachyos-settings: sysctls, zram, ananicy, scx, ntsync
-  desktop/                   niri, Noctalia services, optional Plasma, Noctalia Greeter, fonts
+  desktop/                   niri, Noctalia services, optional Plasma, Noctalia Greeter, fonts, Flatpak (Cider)
   gaming/                    Steam + Proton-CachyOS, launchers (incl. Prism Launcher), Wine, gamescope
   dev.nix                    nix-ld
 home/                        Home Manager (user level)
@@ -249,6 +249,19 @@ CachyOS's default kernel (EEVDF, Clang ThinLTO) built for x86-64-v3, the highest
 level Raptor Lake supports (it has AVX2 but no AVX-512). If an out-of-tree module
 ever fails to build against the LTO kernel, switch to the GCC build
 `linuxPackages-cachyos-latest-x86_64-v3` in `hosts/desktop/default.nix`.
+
+## Flatpak apps
+
+`modules/nixos/desktop/flatpak.nix` lists Flatpak apps, installed system-wide
+from Flathub by [nix-flatpak](https://github.com/gmodena/nix-flatpak). Right
+now that is Cider, the Apple Music client (`sh.cider.Cider`, Cider Collective's
+own Flathub package; it needs a Cider licence and an Apple Music
+subscription). Each rebuild installs what the list holds and uninstalls what
+was removed from it; apps installed by hand with `flatpak install` are left
+alone. The install runs in a systemd service after the switch, so the first
+one, with its runtime download, can take a few minutes:
+`journalctl -u flatpak-managed-install` shows its progress. Flatpak apps update
+weekly on their own, independently of `update`.
 
 ## Login screen
 
