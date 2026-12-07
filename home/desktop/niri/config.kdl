@@ -321,10 +321,15 @@ binds {
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
     Mod+W       { toggle-column-tabbed-display; }
 
-    // Screenshots (niri's built-in UI)
+    // Screenshots (niri's built-in UI). Each one is copied to the clipboard
+    // and saved to ~/Pictures/Screenshots. On the HE80, Print is Fn+I; the
+    // Mod+S versions need no Fn layer.
     Print      { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print  { screenshot-window; }
+    Mod+Shift+S hotkey-overlay-title="Screenshot (pick an area)" { screenshot; }
+    Mod+Ctrl+S  hotkey-overlay-title="Screenshot the screen" { screenshot-screen; }
+    Mod+Alt+S   hotkey-overlay-title="Screenshot the window" { screenshot-window; }
 
     // Lets games/VMs grab every key; press again to give shortcuts back.
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }

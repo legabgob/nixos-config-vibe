@@ -1,5 +1,28 @@
 # Everyday desktop apps referenced by the niri keybinds.
 { inputs, pkgs, ... }:
+let
+  # Discord 1.0.170 and later only load the modules nixpkgs ships when
+  # resources/build_info.json sets disableUpdater and localModulesRoot.
+  # Without them Discord stops at start with "Cannot find module
+  # 'discord_desktop_core'". nixpkgs fixed this in NixOS/nixpkgs#596428; until
+  # that reaches nixos-unstable, this adds the two keys itself. It leaves the
+  # file alone once nixpkgs sets them, so it can stay, but it can also go then.
+  discord = pkgs.discord.override {
+    unwrappedDiscord = pkgs.discord.passthru.unwrappedDiscord.overrideAttrs (old: {
+      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.jq ];
+      postInstall = (old.postInstall or "") + ''
+        for app in "$out"/opt/*/; do
+          info="''${app}resources/build_info.json"
+          [ -f "$info" ] || continue
+          jq --arg root "''${app}modules" \
+            'if has("localModulesRoot") then . else . + { disableUpdater: true, localModulesRoot: $root } end' \
+            "$info" > build_info.json
+          install -m444 build_info.json "$info"
+        done
+      '';
+    });
+  };
+in
 {
   imports = [
     ./kitty.nix

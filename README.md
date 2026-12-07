@@ -379,6 +379,7 @@ Mod is Super. `Mod+Shift+/` shows them all.
 | Mod+Q | close window |
 | Mod+O | overview |
 | Mod+Escape | release shortcuts to a game/VM |
+| Mod+Shift+S / Mod+Ctrl+S / Mod+Alt+S | screenshot of an area / the screen / the window (also Print, Ctrl+Print, Alt+Print; Print is Fn+I on the HE80) |
 
 ## Language toolchains
 
