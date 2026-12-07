@@ -67,6 +67,13 @@
     # Declarative Flatpak apps (Cider). `latest` follows its newest release
     # tag; the module has no inputs of its own.
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+
+    # Helium browser (Chromium-based), repackaged from the official .deb and
+    # updated by the flake's maintainer when Helium releases.
+    helium = {
+      url = "github:oxcl/nix-flake-helium-browser";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

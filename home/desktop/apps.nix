@@ -27,6 +27,7 @@ in
   imports = [
     ./kitty.nix
     inputs.zen-browser.homeModules.beta
+    inputs.helium.homeModules.default
   ];
 
   # Zen (Firefox-based). Binary and app-id: zen-beta.
@@ -42,6 +43,12 @@ in
     };
   };
   xdg.mimeApps.enable = true; # needed for setAsDefaultBrowser to take effect
+
+  # Helium, a Chromium-based browser (helium.computer), for sites that want
+  # Chromium. Packaged from the official .deb by a community flake that
+  # follows Helium's releases; it runs natively on Wayland here because
+  # NIXOS_OZONE_WL is set. Zen stays the default browser.
+  programs.helium.enable = true;
 
   home.packages = with pkgs; [
     nautilus

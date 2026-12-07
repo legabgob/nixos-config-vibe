@@ -34,7 +34,7 @@ home/                        Home Manager (user level)
   btrfs.nix                  Steam/Games as nested subvolumes (kept out of snapshots)
   desktop/niri/config.kdl    niri config (validated at build time)
   desktop/noctalia.nix       Noctalia settings + systemd user service
-  desktop/apps.nix           Zen browser, nautilus, Discord, GTK theme
+  desktop/apps.nix           Zen and Helium browsers, nautilus, Discord, GTK theme
   desktop/kitty.nix          kitty (Noctalia colours, see-through) + fastfetch
   editor/zed.nix             Zed, LSPs from nixpkgs
   editor/neovim.nix          Neovim via nixvim, LazyVim-style plugin set and keymaps
@@ -319,6 +319,19 @@ Zen is the browser (from `github:0xc000022070/zen-browser-flake`, binary
 `zen-beta`) and is set as the default for web links and HTML files. Telemetry,
 studies, Pocket and its own updater are disabled by policy.
 
+For a see-through Zen (wallpaper blurred behind it, e.g. with Zen Internet's
+transparent site styles), set these in `about:config` and restart Zen:
+`zen.widget.linux.transparency` and `browser.tabs.allow_transparent_browser`
+to `true`, and `zen.theme.gradient.show-custom-colors` to `true`. Then
+right-click an empty spot in the sidebar, choose Change Theme Colors, and add a
+custom colour with transparency, such as `#00000066`; an opaque theme colour
+hides the wallpaper. niri already blurs behind Zen and skips the focus ring's
+solid background for it (window rule in `home/desktop/niri/config.kdl`).
+
+Helium (`helium`, Mod+Shift+B) is a Chromium-based browser for sites that need
+Chromium, from the community flake `github:oxcl/nix-flake-helium-browser`,
+which repackages the official release.
+
 ## Things to check after the first boot
 
 - `nvidia-smi` shows the 4070 SUPER. If niri renders on the iGPU, add
@@ -376,6 +389,7 @@ Mod is Super. `Mod+Shift+/` shows them all.
 | Mod+Alt+L | lock |
 | Mod+Shift+E | session menu |
 | Mod+E / Mod+B / Mod+Z | files / Zen / zed |
+| Mod+Shift+B | Helium |
 | Mod+Q | close window |
 | Mod+O | overview |
 | Mod+Escape | release shortcuts to a game/VM |
