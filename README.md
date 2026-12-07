@@ -23,6 +23,7 @@ modules/nixos/               system level
   core/btrfs.nix             monthly scrub, snapper on /home
   core/                      nix + caches, locale, network, audio, users
   hardware/nvidia.nix        driver, VA-API, niri VRAM fix, nova_core blacklist
+  hardware/mouse.nix         raw HID access to the mouse for OpenMouse (WebHID)
   kernel/cachyos.nix         xddxdd/nix-cachyos-kernel overlay
   kernel/tweaks.nix          cachyos-settings: sysctls, zram, ananicy, scx, ntsync
   desktop/                   niri, Noctalia services, optional Plasma, Noctalia Greeter, fonts, Flatpak (Cider)
@@ -249,6 +250,15 @@ CachyOS's default kernel (EEVDF, Clang ThinLTO) built for x86-64-v3, the highest
 level Raptor Lake supports (it has AVX2 but no AVX-512). If an out-of-tree module
 ever fails to build against the LTO kernel, switch to the GCC build
 `linuxPackages-cachyos-latest-x86_64-v3` in `hosts/desktop/default.nix`.
+
+## Mouse configuration (OpenMouse)
+
+OpenMouse configures the SteelSeries Aerox 5 from Helium over WebHID.
+`modules/nixos/hardware/mouse.nix` gives the logged-in user access to the
+mouse's raw HID devices (vendor `1038`) and nothing else. For another mouse,
+add its vendor ID there; `grep -h HID_ /sys/class/hidraw/hidraw*/device/uevent`
+lists them (`HID_ID=0003:0000VVVV:0000PPPP`, where `VVVV` is the vendor).
+Unplug and replug the mouse or its dongle after the rebuild.
 
 ## Flatpak apps
 

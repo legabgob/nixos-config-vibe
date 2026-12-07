@@ -3,6 +3,7 @@
   imports = [
     ./core
     ./hardware/nvidia.nix
+    ./hardware/mouse.nix
     ./kernel
     ./desktop
     ./gaming
